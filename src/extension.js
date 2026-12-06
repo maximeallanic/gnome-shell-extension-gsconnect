@@ -4,6 +4,7 @@
 
 import Gio from 'gi://Gio';
 import GObject from 'gi://GObject';
+import Shell from 'gi://Shell';
 
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
@@ -29,6 +30,18 @@ const QuickSettingsMenu = Main.panel.statusArea.quickSettings;
 
 
 /**
+ * The name of the GSConnect application, as GNOME Shell shows it on the
+ * notifications and media players of GSConnect: the localized name of its
+ * desktop entry.
+ *
+ * @returns {string} The application name
+ */
+function getAppName() {
+    const app = Shell.AppSystem.get_default().lookup_app(`${Config.APP_ID}.desktop`);
+    return app?.get_name() ?? 'GSConnect';
+}
+
+/**
  * A System Indicator used as the hub for spawning device indicators and
  * indicating that the extension is active when there are none.
  */
@@ -37,15 +50,17 @@ const ServiceToggle = GObject.registerClass({
 }, class ServiceToggle extends QuickSettings.QuickMenuToggle {
 
     _init() {
+        const appName = getAppName();
+
         super._init({
-            title: 'GSConnect',
+            title: appName,
             toggleMode: true,
         });
 
         this.set({iconName: 'org.gnome.Shell.Extensions.GSConnect-symbolic'});
 
         // Set QuickMenuToggle header.
-        this.menu.setHeader('org.gnome.Shell.Extensions.GSConnect-symbolic', 'GSConnect',
+        this.menu.setHeader('org.gnome.Shell.Extensions.GSConnect-symbolic', appName,
             _('Sync between your devices'));
 
         this._menus = {};

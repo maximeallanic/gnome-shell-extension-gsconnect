@@ -4,7 +4,8 @@
 
 [Desktop Entry]
 Type=Application
-Name=GSConnect
+Name=Phone
+Name[fr]=Téléphone
 Exec=gapplication launch org.gnome.Shell.Extensions.GSConnect %U
 Terminal=false
 NoDisplay=true
