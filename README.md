@@ -1,3 +1,7 @@
+> **This branch (`m3e/74-1`) is not upstream GSConnect.** It is GSConnect v74 plus one commit that names the application
+> "Phone" in GNOME Shell. That is a personal branding choice, so it is not proposed upstream. The fixes I did propose are
+> separate pull requests (#2238 to #2241). Written with an AI assistant (Claude) and tested on one machine.
+
 <!--
 SPDX-FileCopyrightText: GSConnect Developers https://github.com/GSConnect
 
